@@ -299,6 +299,17 @@ def draw():
         for dy, tilt in ((-26, -14), (2, 0), (30, 14)):
             thick_line(500 + sx * 120, 568 + dy, 500 + sx * 330, 568 + dy + tilt, 7, (255, 250, 240), 235)
 
+    # ---- nervous sweat drops flying off the head (guilty denial) ----
+    for cx, cy, s in ((178, 356, 1.0), (128, 438, 0.62)):
+        # ink outline teardrop, then blue fill, then white shine
+        fill_polygon([(cx, cy - 74 * s), (cx - 40 * s, cy + 18 * s),
+                      (cx + 40 * s, cy + 18 * s)], INK)
+        fill_ellipse(cx, cy + 22 * s, 42 * s, 40 * s, INK)
+        fill_polygon([(cx, cy - 60 * s), (cx - 30 * s, cy + 16 * s),
+                      (cx + 30 * s, cy + 16 * s)], (110, 205, 255))
+        fill_ellipse(cx, cy + 22 * s, 32 * s, 31 * s, (110, 205, 255))
+        fill_ellipse(cx - 12 * s, cy + 10 * s, 9 * s, 16 * s, (235, 250, 255))
+
     # ---- speech bubble (the denial), drawn over the ear ----
     fill_polygon([(712, 190), (648, 296), (796, 202)], INK)
     rounded_rect(584, 24, 414, 182, 46, INK)
