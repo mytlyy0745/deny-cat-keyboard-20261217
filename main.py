@@ -328,6 +328,20 @@ def draw():
     rounded_rect(330, 1000, 364, 20, 9, (30, 32, 58))
     rounded_rect(330, 998, 364, 18, 9, (232, 236, 248))
 
+    # ---- glow bursting from under the planted paw (caught in the act) ----
+    # layered halo so the pressed keys read even at thumbnail size
+    for rx, ry, a in ((158, 80, 52), (130, 66, 72)):
+        fill_ellipse(748, 868, rx, ry, (255, 222, 120), a)
+    # short radiating burst ticks fanning up/out from the paw
+    for ang in (-168, -138, -108, -78, -46, -14):
+        rad = math.radians(ang)
+        x1 = 748 + 126 * math.cos(rad)
+        y1 = 862 + 76 * math.sin(rad)
+        x2 = 748 + 172 * math.cos(rad)
+        y2 = 862 + 108 * math.sin(rad)
+        thick_line(x1, y1, x2, y2, 13, (255, 214, 64))
+        thick_line(x1, y1, x2, y2, 7, (255, 244, 185))
+
     # ---- arms + paws ON the keys (caught in the act) ----
     # left arm/paw
     thick_line(330, 700, 268, 856, 96, INK)
